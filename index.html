@@ -117,7 +117,10 @@ footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line);
       <h1>📊 AI 퀀트 &amp; 마스터 엑셀 공개 보드</h1>
       <div class="sub" id="sub-meta">데이터 로딩 중...</div>
     </div>
-    <button class="theme-btn" id="theme-toggle" type="button">🌗 테마 전환</button>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <span class="badge nor num" id="last-updated-badge">🕒 업데이트: -</span>
+      <button class="theme-btn" id="theme-toggle" type="button">🌗 테마 전환</button>
+    </div>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -240,7 +243,8 @@ footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line);
   });
 
   // Header & Footer
-  $("sub-meta").textContent = "마스터 엑셀 기준일: " + (meta.as_of || "-") + " (주가 " + (meta.price_dd || "-") + ") · 보드 생성: " + (D.generated_at || "-");
+  $("last-updated-badge").textContent = "🕒 업데이트: " + (D.generated_at || "-");
+  $("sub-meta").textContent = "마스터 엑셀 기준일: " + (meta.as_of || "-") + " (주가 " + (meta.price_dd || "-") + ") · 시장 기준일: " + (reg.date || "-") + " · 자동 갱신: 평일 20:30 / 일요일 22:00";
   $("foot").innerHTML = "<div>원천 데이터: 마스터 엑셀(" + esc(meta.excel_name || "-") + ") · DART 공시 재무 · FinanceDataReader 시장/VIX</div><div>과거 데이터 기반의 정량 참고 지표이며 투자 권유가 아닙니다.</div>";
 
   // View 1: Regime Hero
